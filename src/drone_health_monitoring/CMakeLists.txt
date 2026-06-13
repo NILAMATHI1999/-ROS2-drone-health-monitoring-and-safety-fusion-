@@ -49,6 +49,12 @@ cmake_minimum_required(VERSION 3.8)
     drone_health_interfaces
   )
 
+ add_executable(supervisor_node src/supervisor_node.cpp)
+  ament_target_dependencies(supervisor_node
+    rclcpp
+    std_msgs
+    drone_health_interfaces
+  )
 
 
 
@@ -58,6 +64,7 @@ cmake_minimum_required(VERSION 3.8)
     simulated_flow_sensor_node
     health_monitor_node
     safety_fusion_node
+    supervisor_node
 
 
     DESTINATION lib/${PROJECT_NAME}
@@ -67,6 +74,17 @@ cmake_minimum_required(VERSION 3.8)
     config
     DESTINATION share/${PROJECT_NAME}
   )
+  
+   install(PROGRAMS
+    scripts/dashboard_bridge.py
+    DESTINATION lib/${PROJECT_NAME}
+  )
+
+  install(DIRECTORY
+    web
+    DESTINATION share/${PROJECT_NAME}
+  )
+
 
   if(BUILD_TESTING)
     find_package(ament_lint_auto REQUIRED)

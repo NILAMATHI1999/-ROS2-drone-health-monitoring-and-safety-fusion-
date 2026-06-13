@@ -1,0 +1,246 @@
+:root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --text: #17202a;
+    --muted: #667085;
+    --line: #d7dde5;
+
+    --green: #1f8a4c;
+    --green-bg: #e7f6ed;
+    --yellow: #a86f00;
+    --yellow-bg: #fff4d6;
+    --red: #b42318;
+    --red-bg: #ffe4e2;
+    --gray-bg: #eef1f5;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .shell {
+    width: min(1200px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 24px 0 32px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 750;
+  }
+
+  .topbar p,
+  .timestamp {
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .timestamp {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .status-card,
+  .metric-card,
+  .panel,
+  .health-tile,
+  .event-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .status-card {
+    padding: 16px;
+    border-left-width: 8px;
+    min-height: 142px;
+  }
+
+  .status-card h2 {
+    font-size: 30px;
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+
+  .eyebrow {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .message {
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .green {
+    border-left-color: var(--green);
+    background: linear-gradient(90deg, var(--green-bg), var(--surface) 42%);
+  }
+
+  .yellow {
+    border-left-color: var(--yellow);
+    background: linear-gradient(90deg, var(--yellow-bg), var(--surface) 42%);
+  }
+
+  .red {
+    border-left-color: var(--red);
+    background: linear-gradient(90deg, var(--red-bg), var(--surface) 42%);
+  }
+
+  .gray {
+    border-left-color: #98a2b3;
+    background: var(--gray-bg);
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .metric-card {
+    padding: 14px;
+  }
+
+  .metric-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .metric-value {
+    font-size: 25px;
+    font-weight: 750;
+    margin-top: 6px;
+  }
+
+  .metric-unit {
+    color: var(--muted);
+    font-size: 14px;
+    margin-left: 4px;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+    gap: 12px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .panel-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+
+  .panel-heading h2 {
+    font-size: 18px;
+  }
+
+  .panel-heading span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .health-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .health-tile {
+    padding: 12px;
+    border-left-width: 6px;
+  }
+
+  .health-title {
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+
+  .health-meta {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .health-status {
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+
+  .event-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .event-row {
+    padding: 10px;
+    border-left-width: 6px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .event-time {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .status-grid,
+    .metrics-grid,
+    .content-grid,
+    .health-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .topbar {
+      flex-direction: column;
+    }
+
+    .status-card h2 {
+      font-size: 24px;
+    }
+  }
+
+

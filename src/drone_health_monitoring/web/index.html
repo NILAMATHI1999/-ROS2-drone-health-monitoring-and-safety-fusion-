@@ -1,0 +1,64 @@
+<!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drone Health Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Drone Health Dashboard</h1>
+          <p id="connectionText">Connecting to ROS dashboard bridge...</p>
+        </div>
+        <div id="updatedAt" class="timestamp">--</div>
+      </header>
+
+      <section class="status-grid">
+        <article id="supervisorCard" class="status-card yellow">
+          <span class="eyebrow">System</span>
+          <h2 id="supervisorMode">NO DATA</h2>
+          <p id="supervisorReason">Waiting</p>
+          <p id="supervisorMessage" class="message">waiting for supervisor status</p>
+        </article>
+
+        <article id="safetyCard" class="status-card yellow">
+          <span class="eyebrow">Safety</span>
+          <h2 id="safetyState">NO DATA</h2>
+          <p id="safetyReason">Waiting</p>
+        </article>
+
+        <article id="commandCard" class="status-card yellow">
+          <span class="eyebrow">Command</span>
+          <h2 id="commandAllowed">BLOCKED</h2>
+          <p>Normal command permission</p>
+        </article>
+      </section>
+
+      <section class="metrics-grid" id="metricsGrid"></section>
+
+      <section class="content-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Node Health</h2>
+            <span>green / yellow / red</span>
+          </div>
+          <div id="healthGrid" class="health-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Recent Events</h2>
+            <span>latest changes</span>
+          </div>
+          <div id="eventList" class="event-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
+

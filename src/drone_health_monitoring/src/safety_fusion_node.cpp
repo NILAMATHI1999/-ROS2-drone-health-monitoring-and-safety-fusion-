@@ -227,6 +227,8 @@
 
 
     }
+  // Check whether HealthMonitor is still publishing fresh /health/status messages:Is the latest health status still fresh and trustworthy?
+  
   bool health_status_fresh() const
   {
     if (!has_health_status_) {
@@ -314,8 +316,8 @@
         nearest_obstacle_m_ >= 0.0F &&
         speed_mps_ >= 0.0F;
     }
-
-    bool required_health_seen() const
+// Check whether health information has been received for all required topics(velocity,nearest obstacle).:Have all required topics reported health at least once?
+bool required_health_seen() const
     {
       return std::all_of(
         required_health_topics_.begin(),
@@ -326,6 +328,7 @@
         });
     }
 
+// Check whether all required topics(velocity,nearest obstacle) are currently healthy.:Are all required topics currently in OK health state?
     bool required_health_ok() const
     {
       return std::all_of(

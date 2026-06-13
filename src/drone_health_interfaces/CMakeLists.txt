@@ -13,6 +13,7 @@ endif()
   rosidl_generate_interfaces(${PROJECT_NAME}
     "msg/SafetyStatus.msg"
     "msg/HealthStatus.msg"
+    "msg/SupervisorStatus.msg"
     DEPENDENCIES std_msgs
   )
 

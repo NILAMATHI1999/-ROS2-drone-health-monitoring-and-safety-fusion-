@@ -11,6 +11,7 @@ health_monitor_node:
         - nearest_obstacle
         - vehicle_velocity
         - safety_fusion_heartbeat
+        - supervisor_heartbeat
 
        
       lidar_scan.node_name: simulated_lidar_driver_node
@@ -56,6 +57,16 @@ health_monitor_node:
       safety_fusion_heartbeat.deadline_ms: 700
       safety_fusion_heartbeat.liveliness_ms: 1500
       safety_fusion_heartbeat.timeout_ms: 2000
+      
+      supervisor_heartbeat.node_name: supervisor_node
+      supervisor_heartbeat.topic_name: /supervisor/heartbeat
+      supervisor_heartbeat.kind: heartbeat
+      supervisor_heartbeat.message_type: string
+      supervisor_heartbeat.reliability: reliable
+      supervisor_heartbeat.deadline_ms: 700
+      supervisor_heartbeat.liveliness_ms: 1500
+      supervisor_heartbeat.timeout_ms: 2000
+
 
 
       nearest_obstacle.node_name: lidar_obstacle_processor_node

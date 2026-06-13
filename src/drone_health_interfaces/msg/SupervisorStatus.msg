@@ -1,0 +1,25 @@
+uint8 NORMAL=0
+uint8 HOLD=1
+uint8 FAILSAFE=2
+uint8 EMERGENCY_STOP=3
+uint8 UNKNOWN=4
+
+uint8 REASON_NONE=0
+uint8 REASON_WAITING_FOR_SAFETY=1
+uint8 REASON_SAFETY_STATUS_STALE=2
+uint8 REASON_SAFETY_UNKNOWN=3
+uint8 REASON_HEALTH_UNSAFE=4
+uint8 REASON_OBSTACLE_TOO_CLOSE=5
+uint8 REASON_INVALID_SAFETY_INPUT=6
+uint8 REASON_REQUIRED_HEALTH_FAILED=7
+
+
+
+std_msgs/Header header
+
+uint8 mode
+uint8 reason
+
+bool command_allowed
+string message
+
