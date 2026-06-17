@@ -1,4 +1,5 @@
 const metricCards = [
+  ["battery_percentage", "Battery", "%"],
   ["nearest_obstacle_m", "Nearest obstacle", "m"],
   ["speed_mps", "Speed", "m/s"],
   ["braking_distance_m", "Braking distance", "m"],
@@ -25,6 +26,7 @@ function renderMetrics(data) {
   const metrics = data.metrics || {};
 
   const values = {
+    battery_percentage: metrics.battery_percentage,
     nearest_obstacle_m: safety.nearest_obstacle_m ?? metrics.nearest_obstacle_m,
     speed_mps: safety.speed_mps ?? metrics.speed_mps,
     braking_distance_m: safety.braking_distance_m,
@@ -59,6 +61,35 @@ function renderHealth(data) {
       <div class="health-meta">${item.message || ""} ${item.age_s ? `· age ${item.age_s}s` : ""}</div>
     </article>
   `).join("");
+}
+
+function renderNetwork(data) {
+  const network = data.network || {};
+  const linkSpeed = network.link_speed_mbps;
+  const ssids = network.available_ssids || [];
+
+  document.getElementById("wifiState").textContent =
+    network.wifi_state || "NO DATA";
+  document.getElementById("connectedSsid").textContent =
+    network.connected_ssid || "--";
+  document.getElementById("wifiSignal").textContent =
+    linkSpeed === null || linkSpeed === undefined || linkSpeed < 0 ? "--" : `${linkSpeed} Mbps`;
+  document.getElementById("availableSsids").textContent =
+    ssids.length ? ssids.join("  |  ") : "--";
+  document.getElementById("lteOperator").textContent =
+    network.lte_operator || "--";
+  document.getElementById("lteRat").textContent =
+    network.lte_rat || "--";
+  document.getElementById("lteRssi").textContent =
+    network.lte_rssi || "--";
+  document.getElementById("lteRsrp").textContent =
+    network.lte_rsrp || "--";
+  document.getElementById("lteRsrq").textContent =
+    network.lte_rsrq || "--";
+  document.getElementById("lteSinr").textContent =
+    network.lte_sinr || "--";
+  document.getElementById("ltePlmn").textContent =
+    network.lte_plmn || "--";
 }
 
 function renderEvents(data) {
@@ -106,11 +137,19 @@ function render(data) {
   setCardColor("commandCard", commandAllowed ? "green" : "red");
 
   renderMetrics(data);
+  renderNetwork(data);
   renderHealth(data);
   renderEvents(data);
 }
 
 const events = new EventSource("/events");
+
+events.onopen = () => {
+  document.getElementById("connectionText").textContent =
+    "Connected to ROS dashboard bridge";
+  document.getElementById("updatedAt").textContent =
+    new Date().toLocaleTimeString();
+};
 
 events.onmessage = event => {
   render(JSON.parse(event.data));

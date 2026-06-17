@@ -151,6 +151,42 @@
     margin-left: 4px;
   }
 
+  .network-panel {
+    margin-bottom: 12px;
+  }
+
+  .network-grid,
+  .lte-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .lte-grid {
+    border-top: 1px solid var(--line);
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+
+  .network-value {
+    font-size: 18px;
+    font-weight: 750;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .ssid-heading {
+    margin-top: 14px;
+  }
+
+  .ssid-list {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+  }
+
   .content-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
@@ -229,6 +265,8 @@
   @media (max-width: 860px) {
     .status-grid,
     .metrics-grid,
+    .network-grid,
+    .lte-grid,
     .content-grid,
     .health-grid {
       grid-template-columns: 1fr;

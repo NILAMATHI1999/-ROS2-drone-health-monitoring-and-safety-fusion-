@@ -12,6 +12,11 @@ health_monitor_node:
         - vehicle_velocity
         - safety_fusion_heartbeat
         - supervisor_heartbeat
+        - battery_heartbeat
+        - battery_percentage
+        - battery_status
+        - network_heartbeat
+        - network_status
 
        
       lidar_scan.node_name: simulated_lidar_driver_node
@@ -66,6 +71,50 @@ health_monitor_node:
       supervisor_heartbeat.deadline_ms: 700
       supervisor_heartbeat.liveliness_ms: 1500
       supervisor_heartbeat.timeout_ms: 2000
+
+
+
+      battery_heartbeat.node_name: battery_node
+      battery_heartbeat.topic_name: /battery/heartbeat
+      battery_heartbeat.kind: heartbeat
+      battery_heartbeat.message_type: string
+      battery_heartbeat.reliability: reliable
+      battery_heartbeat.deadline_ms: 1000
+      battery_heartbeat.liveliness_ms: 2000
+      battery_heartbeat.timeout_ms: 2500
+
+      battery_percentage.node_name: battery_node
+      battery_percentage.topic_name: /battery_percentage
+      battery_percentage.kind: data
+      battery_percentage.message_type: float32
+      battery_percentage.reliability: reliable
+      battery_percentage.deadline_ms: 1000
+      battery_percentage.timeout_ms: 2500
+
+      battery_status.node_name: battery_node
+      battery_status.topic_name: /battery_status
+      battery_status.kind: data
+      battery_status.message_type: string
+      battery_status.reliability: reliable
+      battery_status.deadline_ms: 1000
+      battery_status.timeout_ms: 2500
+
+      network_heartbeat.node_name: network_monitor_node
+      network_heartbeat.topic_name: /network/heartbeat
+      network_heartbeat.kind: heartbeat
+      network_heartbeat.message_type: string
+      network_heartbeat.reliability: reliable
+      network_heartbeat.deadline_ms: 5000
+      network_heartbeat.liveliness_ms: 8000
+      network_heartbeat.timeout_ms: 10000
+
+      network_status.node_name: network_monitor_node
+      network_status.topic_name: /network_status
+      network_status.kind: data
+      network_status.message_type: string
+      network_status.reliability: reliable
+      network_status.deadline_ms: 0
+      network_status.timeout_ms: 3000
 
 
 

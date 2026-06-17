@@ -9,6 +9,7 @@ safety_fusion_node:
       required_health_topics:
         - /lidar/nearest_obstacle
         - /vehicle/velocity
+        - /network_status
 
       evaluation_period_ms: 100
       health_status_timeout_ms: 1500

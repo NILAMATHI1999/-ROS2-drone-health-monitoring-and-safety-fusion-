@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "drone_health_interfaces/msg/health_status.hpp"
+#include "drone_health_monitoring/string_health_status.hpp"
 #include "geometry_msgs/msg/twist_stamped.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/laser_scan.hpp"
@@ -44,6 +45,9 @@ private:
     int liveliness_ms;
     int timeout_ms;
     bool has_liveliness;
+    uint8_t current_status{HealthStatus::OK};
+    uint8_t current_reason{HealthStatus::REASON_NONE};
+    std::string current_message{"OK"};
     bool seen{false};
     rclcpp::Time last_update{0, 0, RCL_ROS_TIME};
     rclcpp::Time last_status_publish{0, 0, RCL_ROS_TIME};
@@ -213,7 +217,7 @@ if (config.deadline_ms > 0) {
       if (config.message_type == "string") {
         string_subscriptions_.push_back(create_subscription<std_msgs::msg::String>(
           config.topic_name, qos,
-          [this, id](const std_msgs::msg::String::SharedPtr) { handle_message(id); },
+          [this, id](const std_msgs::msg::String::SharedPtr msg) { handle_string_message(id, msg->data); },
           options));
       } else if (config.message_type == "float32") {
         float_subscriptions_.push_back(create_subscription<std_msgs::msg::Float32>(
@@ -246,11 +250,34 @@ if (config.deadline_ms > 0) {
   void handle_message(const std::string & id)
   {
     auto & config = monitors_.at(id);
+    config.current_status = HealthStatus::OK;
+    config.current_reason = HealthStatus::REASON_NONE;
+    config.current_message = "OK";
+    update_received_monitor(config);
+  }
+
+  void handle_string_message(const std::string & id, const std::string & data)
+  {
+    auto & config = monitors_.at(id);
+    const auto status = drone_health_monitoring::string_health_status(data);
+    config.current_status = status.status;
+    config.current_reason = status.reason;
+    config.current_message = status.message;
+    update_received_monitor(config);
+  }
+
+  void update_received_monitor(MonitorConfig & config)
+  {
     config.seen = true;
     config.last_update = now();
 
     if (should_publish_periodic_status(config)) {
-      publish_status(config, HealthStatus::OK, HealthStatus::REASON_NONE, "OK", 0.0F);
+      publish_status(
+        config,
+        config.current_status,
+        config.current_reason,
+        config.current_message,
+        0.0F);
       config.last_status_publish = now();
     }
   }
@@ -291,7 +318,12 @@ if (config.deadline_ms > 0) {
   }
 
       if (should_publish_periodic_status(config)) {
-        publish_status(config, HealthStatus::OK, HealthStatus::REASON_NONE, "OK", static_cast<float>(age_s));
+        publish_status(
+          config,
+          config.current_status,
+          config.current_reason,
+          config.current_message,
+          static_cast<float>(age_s));
         config.last_status_publish = now();
       }
     }

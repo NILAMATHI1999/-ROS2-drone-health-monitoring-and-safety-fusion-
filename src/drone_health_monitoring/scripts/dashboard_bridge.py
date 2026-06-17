@@ -12,7 +12,7 @@ from drone_health_interfaces.msg import HealthStatus, SafetyStatus, SupervisorSt
 from geometry_msgs.msg import TwistStamped
 from rclpy.node import Node
 from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
-from std_msgs.msg import Float32
+from std_msgs.msg import Float32, Int32, String
 
 
 class DashboardBridgeNode(Node):
@@ -46,8 +46,22 @@ class DashboardBridgeNode(Node):
                 "velocity_x_mps": None,
                 "velocity_y_mps": None,
                 "velocity_z_mps": None,
+                "battery_percentage": None,
             },
             "health": {},
+            "network": {
+                "wifi_state": "NO DATA",
+                "connected_ssid": "--",
+                "link_speed_mbps": None,
+                "available_ssids": [],
+                "lte_operator": "--",
+                "lte_rat": "--",
+                "lte_rssi": "--",
+                "lte_rsrp": "--",
+                "lte_rsrq": "--",
+                "lte_sinr": "--",
+                "lte_plmn": "--",
+            },
             "events": [],
             "health_stale_event_sent": False,
             "last_seen": {
@@ -72,12 +86,39 @@ class DashboardBridgeNode(Node):
             10,
         )
         self.create_subscription(Float32, "/lidar/nearest_obstacle", self.handle_nearest, 10)
+        self.create_subscription(Float32, "/battery_percentage", self.handle_battery_percentage, 10)
         self.create_subscription(
             TwistStamped,
             "/vehicle/velocity",
             self.handle_velocity,
             velocity_qos,
         )
+        self.create_subscription(String, "/network/wifi/state", self.handle_wifi_state, 10)
+        self.create_subscription(
+            String,
+            "/network/wifi/connected_ssid",
+            self.handle_wifi_connected_ssid,
+            10,
+        )
+        self.create_subscription(
+            Int32,
+            "/network/wifi/link_speed_mbps",
+            self.handle_wifi_link_speed_mbps,
+            10,
+        )
+        self.create_subscription(
+            String,
+            "/network/wifi/available_ssids",
+            self.handle_wifi_available_ssids,
+            10,
+        )
+        self.create_subscription(String, "/network/lte/operator", self.handle_lte_operator, 10)
+        self.create_subscription(String, "/network/lte/rat", self.handle_lte_rat, 10)
+        self.create_subscription(String, "/network/lte/rssi_dbm", self.handle_lte_rssi, 10)
+        self.create_subscription(String, "/network/lte/rsrp_dbm", self.handle_lte_rsrp, 10)
+        self.create_subscription(String, "/network/lte/rsrq_db", self.handle_lte_rsrq, 10)
+        self.create_subscription(String, "/network/lte/sinr_db", self.handle_lte_sinr, 10)
+        self.create_subscription(String, "/network/lte/plmn", self.handle_lte_plmn, 10)
 
         self.web_root = Path(get_package_share_directory("drone_health_monitoring")) / "web"
         self.httpd = self.make_server()
@@ -242,7 +283,7 @@ class DashboardBridgeNode(Node):
             }
 
     def handle_supervisor(self, msg):
-        mode = self.supervisor_mode_text(msg.mode)
+        mode = self.supervisor_display_mode(msg)
         reason = self.supervisor_reason_text(msg.reason)
         color = self.supervisor_color(msg.mode)
 
@@ -273,6 +314,55 @@ class DashboardBridgeNode(Node):
             self.state["metrics"]["velocity_x_mps"] = round(float(linear.x), 2)
             self.state["metrics"]["velocity_y_mps"] = round(float(linear.y), 2)
             self.state["metrics"]["velocity_z_mps"] = round(float(linear.z), 2)
+
+    def handle_battery_percentage(self, msg):
+        with self.lock:
+            self.state["metrics"]["battery_percentage"] = round(float(msg.data), 1)
+
+    def handle_wifi_state(self, msg):
+        with self.lock:
+            self.state["network"]["wifi_state"] = msg.data or "DISCONNECTED"
+
+    def handle_wifi_connected_ssid(self, msg):
+        with self.lock:
+            self.state["network"]["connected_ssid"] = msg.data or "--"
+
+    def handle_wifi_link_speed_mbps(self, msg):
+        with self.lock:
+            self.state["network"]["link_speed_mbps"] = int(msg.data)
+
+    def handle_wifi_available_ssids(self, msg):
+        ssids = [item.strip() for item in msg.data.split(",") if item.strip()]
+        with self.lock:
+            self.state["network"]["available_ssids"] = ssids
+
+    def handle_lte_operator(self, msg):
+        with self.lock:
+            self.state["network"]["lte_operator"] = msg.data or "--"
+
+    def handle_lte_rat(self, msg):
+        with self.lock:
+            self.state["network"]["lte_rat"] = msg.data or "--"
+
+    def handle_lte_rssi(self, msg):
+        with self.lock:
+            self.state["network"]["lte_rssi"] = msg.data or "--"
+
+    def handle_lte_rsrp(self, msg):
+        with self.lock:
+            self.state["network"]["lte_rsrp"] = msg.data or "--"
+
+    def handle_lte_rsrq(self, msg):
+        with self.lock:
+            self.state["network"]["lte_rsrq"] = msg.data or "--"
+
+    def handle_lte_sinr(self, msg):
+        with self.lock:
+            self.state["network"]["lte_sinr"] = msg.data or "--"
+
+    def handle_lte_plmn(self, msg):
+        with self.lock:
+            self.state["network"]["lte_plmn"] = msg.data or "--"
 
     def health_status_text(self, value):
         return {
@@ -319,6 +409,14 @@ class DashboardBridgeNode(Node):
             SupervisorStatus.EMERGENCY_STOP: "EMERGENCY_STOP",
             SupervisorStatus.UNKNOWN: "UNKNOWN",
         }.get(value, f"UNKNOWN_{value}")
+
+    def supervisor_display_mode(self, msg):
+        battery_modes = {
+            "battery saving mode: battery below 20%": "BATTERY SAVING MODE",
+            "return to base: battery below 10%": "RETURN TO BASE",
+            "battery is below 5%": "BATTERY BELOW 5%",
+        }
+        return battery_modes.get(msg.message, self.supervisor_mode_text(msg.mode))
 
     def supervisor_reason_text(self, value):
         return {

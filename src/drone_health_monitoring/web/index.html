@@ -39,6 +39,59 @@
 
       <section class="metrics-grid" id="metricsGrid"></section>
 
+      <section class="panel network-panel">
+        <div class="panel-heading">
+          <h2>Network</h2>
+          <span>Ubuntu NetworkManager</span>
+        </div>
+        <div class="network-grid">
+          <div>
+            <div class="metric-label">WiFi State</div>
+            <div id="wifiState" class="network-value">NO DATA</div>
+          </div>
+          <div>
+            <div class="metric-label">Connected SSID</div>
+            <div id="connectedSsid" class="network-value">--</div>
+          </div>
+          <div>
+            <div class="metric-label">WiFi Speed</div>
+            <div id="wifiSignal" class="network-value">--</div>
+          </div>
+        </div>
+        <div class="metric-label ssid-heading">Available SSIDs</div>
+        <div id="availableSsids" class="ssid-list">--</div>
+        <div class="lte-grid">
+          <div>
+            <div class="metric-label">LTE Operator</div>
+            <div id="lteOperator" class="network-value">--</div>
+          </div>
+          <div>
+            <div class="metric-label">LTE Type</div>
+            <div id="lteRat" class="network-value">--</div>
+          </div>
+          <div>
+            <div class="metric-label">RSSI</div>
+            <div id="lteRssi" class="network-value">--</div>
+          </div>
+          <div>
+            <div class="metric-label">RSRP</div>
+            <div id="lteRsrp" class="network-value">--</div>
+          </div>
+          <div>
+            <div class="metric-label">RSRQ</div>
+            <div id="lteRsrq" class="network-value">--</div>
+          </div>
+          <div>
+            <div class="metric-label">SINR</div>
+            <div id="lteSinr" class="network-value">--</div>
+          </div>
+          <div>
+            <div class="metric-label">PLMN</div>
+            <div id="ltePlmn" class="network-value">--</div>
+          </div>
+        </div>
+      </section>
+
       <section class="content-grid">
         <section class="panel">
           <div class="panel-heading">

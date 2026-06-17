@@ -4,10 +4,14 @@ supervisor_node:
       health_status_topic: /health/status
       supervisor_status_topic: /supervisor/status
       heartbeat_topic: /supervisor/heartbeat
+      battery_percentage_topic: /battery_percentage
 
       evaluation_period_ms: 100
       safety_status_timeout_ms: 500
       health_status_timeout_ms: 1500
+      battery_saving_threshold_pct: 20.0
+      return_to_base_threshold_pct: 10.0
+      critical_battery_threshold_pct: 5.0
 
       heartbeat_period_ms: 500
       heartbeat_deadline_ms: 700
@@ -21,6 +25,8 @@ supervisor_node:
           - /vehicle/velocity
           - /flow/heartbeat
           - /safety_fusion/heartbeat
+          - /network_status
+          - /network/heartbeat
 
 
 

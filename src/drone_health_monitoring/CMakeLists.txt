@@ -33,6 +33,7 @@ cmake_minimum_required(VERSION 3.8)
     geometry_msgs
   )
   add_executable(health_monitor_node src/health_monitor_node.cpp)
+  target_include_directories(health_monitor_node PRIVATE include)
   ament_target_dependencies(health_monitor_node
     rclcpp
     std_msgs
@@ -56,6 +57,18 @@ cmake_minimum_required(VERSION 3.8)
     drone_health_interfaces
   )
 
+  add_executable(battery_node src/battery_node.cpp)
+  ament_target_dependencies(battery_node
+    rclcpp
+    std_msgs
+  )
+
+  add_executable(network_monitor_node src/network_monitor_node.cpp)
+  ament_target_dependencies(network_monitor_node
+    rclcpp
+    std_msgs
+  )
+
 
 
   install(TARGETS
@@ -65,6 +78,8 @@ cmake_minimum_required(VERSION 3.8)
     health_monitor_node
     safety_fusion_node
     supervisor_node
+    battery_node
+    network_monitor_node
 
 
     DESTINATION lib/${PROJECT_NAME}
@@ -87,10 +102,17 @@ cmake_minimum_required(VERSION 3.8)
 
 
   if(BUILD_TESTING)
+    find_package(ament_cmake_gtest REQUIRED)
     find_package(ament_lint_auto REQUIRED)
     set(ament_cmake_copyright_FOUND TRUE)
     set(ament_cmake_cpplint_FOUND TRUE)
     ament_lint_auto_find_test_dependencies()
+
+    ament_add_gtest(test_string_health_status test/test_string_health_status.cpp)
+    if(TARGET test_string_health_status)
+      target_include_directories(test_string_health_status PRIVATE include)
+      ament_target_dependencies(test_string_health_status drone_health_interfaces)
+    endif()
   endif()
 
   ament_package()
